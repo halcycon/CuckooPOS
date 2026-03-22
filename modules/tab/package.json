@@ -1,0 +1,10 @@
+{
+  "name": "@cuckoo-pos/tab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Tab – Table ordering & QR code module for CuckooPOS",
+  "main": "./src/index.ts",
+  "scripts": { "typecheck": "tsc --noEmit" },
+  "devDependencies": { "typescript": "^5.4.5" },
+  "peerDependencies": { "@cuckoo-pos/core": "workspace:*" }
+}

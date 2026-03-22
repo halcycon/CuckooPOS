@@ -1,0 +1,10 @@
+{
+  "name": "@cuckoo-pos/market",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Market – Online merchandise shop module for CuckooPOS",
+  "main": "./src/index.ts",
+  "scripts": { "typecheck": "tsc --noEmit" },
+  "devDependencies": { "typescript": "^5.4.5" },
+  "peerDependencies": { "@cuckoo-pos/core": "workspace:*" }
+}

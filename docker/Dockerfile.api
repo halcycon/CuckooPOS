@@ -1,0 +1,21 @@
+FROM node:20-alpine
+
+WORKDIR /app
+RUN npm install -g pnpm wrangler
+
+COPY package.json pnpm-workspace.yaml ./
+COPY packages/core/package.json ./packages/core/
+COPY apps/pos/package.json ./apps/pos/
+
+RUN pnpm install --frozen-lockfile
+
+COPY packages/core ./packages/core
+COPY apps/pos ./apps/pos
+
+# Initialize SQLite database
+RUN mkdir -p /data
+COPY packages/core/src/db/schema.sql /schema.sql
+
+EXPOSE 8787
+
+CMD ["sh", "-c", "sqlite3 /data/cuckoo-pos.sqlite < /schema.sql || true && wrangler pages dev apps/pos/dist --port 8787 --local --persist-to /data"]

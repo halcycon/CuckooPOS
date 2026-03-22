@@ -1,0 +1,9 @@
+# Local secrets for development
+# DO NOT commit this file to version control
+
+# SumUp
+SUMUP_API_KEY=your_sumup_api_key_here
+SUMUP_MERCHANT_CODE=your_merchant_code_here
+
+# JWT secret for online user auth
+JWT_SECRET=change_me_to_a_random_secret_string

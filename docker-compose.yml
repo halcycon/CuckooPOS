@@ -1,0 +1,32 @@
+version: '3.9'
+
+services:
+  # ── POS Frontend (Vite preview / static) ──────────────────────────────────
+  pos:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.pos
+    ports:
+      - '3000:3000'
+    environment:
+      - VITE_API_URL=http://api:8787
+    depends_on:
+      - api
+    restart: unless-stopped
+
+  # ── API Worker (Wrangler dev mode with SQLite) ────────────────────────────
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.api
+    ports:
+      - '8787:8787'
+    volumes:
+      - ./docker/data:/data
+    environment:
+      - DB_PATH=/data/cuckoo-pos.sqlite
+      - ENVIRONMENT=local
+    restart: unless-stopped
+
+volumes:
+  db_data:

@@ -1,0 +1,10 @@
+{
+  "name": "@cuckoo-pos/printers",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Receipt & kitchen printer integration for CuckooPOS",
+  "main": "./src/index.ts",
+  "scripts": { "typecheck": "tsc --noEmit" },
+  "devDependencies": { "typescript": "^5.4.5" },
+  "peerDependencies": { "@cuckoo-pos/core": "workspace:*" }
+}
