@@ -1,0 +1,54 @@
+.bar {
+  display: flex;
+  gap: 8px;
+  padding: 10px;
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+  background: var(--bg-surface);
+}
+
+.tabBtn,
+.discountBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  transition: all var(--transition);
+}
+
+.tabBtn:hover,
+.discountBtn:hover:not(:disabled) {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.discountBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.chargeBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 1;
+  padding: 12px 20px;
+  border-radius: var(--radius-md);
+  background: var(--success);
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+  transition: all var(--transition);
+}
+
+.chargeBtn:hover:not(:disabled) { filter: brightness(1.1); }
+.chargeBtn:active:not(:disabled) { transform: scale(0.98); }
+.chargeBtn:disabled { opacity: 0.4; cursor: not-allowed; }

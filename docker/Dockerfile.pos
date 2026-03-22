@@ -1,0 +1,23 @@
+FROM node:20-alpine AS builder
+
+WORKDIR /app
+COPY package.json pnpm-workspace.yaml ./
+COPY packages/core/package.json ./packages/core/
+COPY apps/pos/package.json ./apps/pos/
+
+RUN npm install -g pnpm && pnpm install --frozen-lockfile
+
+COPY packages/core ./packages/core
+COPY apps/pos ./apps/pos
+
+RUN pnpm --filter @cuckoo-pos/pos build
+
+# ── Production stage ─────────────────────────────────────────────────────────
+FROM node:20-alpine
+
+RUN npm install -g serve
+WORKDIR /app
+COPY --from=builder /app/apps/pos/dist ./dist
+
+EXPOSE 3000
+CMD ["serve", "-s", "dist", "-l", "3000"]

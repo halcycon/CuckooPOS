@@ -1,0 +1,27 @@
+{
+  "name": "cuckoo-pos",
+  "private": true,
+  "version": "0.1.0",
+  "description": "An open source, modular POS system for the on-trade",
+  "workspaces": [
+    "packages/*",
+    "apps/*",
+    "modules/*",
+    "integrations/*"
+  ],
+  "scripts": {
+    "dev": "pnpm --filter @cuckoo-pos/pos dev",
+    "build": "pnpm --filter @cuckoo-pos/core build && pnpm --filter @cuckoo-pos/pos build",
+    "preview": "pnpm --filter @cuckoo-pos/pos preview",
+    "deploy": "pnpm --filter @cuckoo-pos/pos deploy",
+    "lint": "pnpm --recursive lint",
+    "typecheck": "pnpm --recursive typecheck",
+    "test": "pnpm --recursive test"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.5"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

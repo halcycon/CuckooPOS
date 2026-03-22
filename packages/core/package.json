@@ -1,0 +1,30 @@
+{
+  "name": "@cuckoo-pos/core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Core shared types, database schema and adapters for CuckooPOS",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./db": {
+      "import": "./dist/db/index.mjs",
+      "require": "./dist/db/index.js",
+      "types": "./dist/db/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "tsup": "^8.1.0",
+    "typescript": "^5.4.5"
+  }
+}
